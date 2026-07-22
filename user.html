@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>League Engine - User</title>
+    <link rel="stylesheet" href="user.css">
+</head>
+
+<body>
+
+<h1>⚽ League Engine</h1>
+
+<div id="authBox">
+
+    <h2>Create Account</h2>
+
+    <input 
+        type="text" 
+        id="username" 
+        placeholder="Username"
+    >
+    <h2>Create Account</h2>
+
+<input id="username" placeholder="Username">
+
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="registerUser()">
+Register
+</button>
+
+
+<h2>Login</h2>
+
+<input id="loginUsername" placeholder="Username">
+
+<input id="loginPassword" type="password" placeholder="Password">
+
+<button onclick="loginUser()">
+Login
+</button>
+
+
+<p id="message"></p>
+    <input 
+        type="email" 
+        id="email" 
+        placeholder="Email"
+    >
+
+    <input 
+        type="password" 
+        id="password" 
+        placeholder="Password"
+    >
+
+    <button onclick="signup()">
+        Sign Up
+    </button>
+
+
+    <h2>Login</h2>
+
+    <input 
+        type="email" 
+        id="loginEmail" 
+        placeholder="Email"
+    >
+
+    <input 
+        type="password" 
+        id="loginPassword" 
+        placeholder="Password"
+    >
+
+    <button onclick="login()">
+        Login
+    </button>
+
+</div>
+
+
+<div id="userPanel">
+
+    <h2 id="welcome"></h2>
+
+    <button onclick="logout()">
+        Logout
+    </button>
+
+
+    <h2>Available Leagues</h2>
+
+    <div id="leagueCards"></div>
+
+
+</div>
+
+
+<script src="user.js"></script>
+
+</body>
+</html>
