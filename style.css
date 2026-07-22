@@ -1,0 +1,219 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #121212;
+    color: white;
+    margin: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: gold;
+}
+
+h2 {
+    color: #4CAF50;
+}
+
+input,
+select,
+button {
+    padding: 10px;
+    margin: 5px;
+    border-radius: 8px;
+    border: none;
+}
+
+input,
+select {
+    background: #1e1e1e;
+    color: white;
+}
+
+button {
+    background: #4CAF50;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #45a049;
+    transform: scale(1.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: #1e1e1e;
+}
+
+th {
+    background: #4CAF50;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    padding: 8px;
+    text-align: center;
+    border-bottom: 1px solid #333;
+}
+
+tr:hover {
+    background: #2a2a2a;
+}
+
+ul {
+    background: #1e1e1e;
+    padding: 15px;
+    border-radius: 10px;
+    list-style: none;
+}
+
+li {
+    padding: 5px;
+}
+
+#teamCount {
+    color: gold;
+    font-weight: bold;
+}
+
+#leagueTable tr:nth-child(2) {
+    background: rgba(255,215,0,0.2);
+}
+
+#leagueCards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.league-card {
+    width: 220px;
+    background: #1e1e1e;
+    border-radius: 12px;
+    padding: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid #333;
+}
+
+.league-card:hover {
+    transform: translateY(-5px);
+    border-color: gold;
+}
+
+.league-card h3 {
+    margin: 0;
+    color: gold;
+}
+
+#championBanner {
+    background: linear-gradient(
+        90deg,
+        gold,
+        orange
+    );
+
+    color: black;
+
+    padding: 15px;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    font-size: 24px;
+
+    margin-bottom: 20px;
+
+    font-weight: bold;
+
+    box-shadow: 0 0 15px gold;
+}
+.gold {
+    background: gold !important;
+    color: black;
+    font-weight: bold;
+}
+
+.silver {
+    background: silver !important;
+    color: black;
+    font-weight: bold;
+}
+
+.bronze {
+    background: #cd7f32 !important;
+    color: white;
+    font-weight: bold;
+}
+
+.relegation {
+    background: #8b0000 !important;
+    color: white;
+}
+#dashboard {
+
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+
+}
+
+.statBox {
+
+    background: #222;
+    color: white;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    min-width: 140px;
+
+    text-align: center;
+
+    box-shadow: 0 0 10px rgba(0,0,0,0.4);
+
+}
+
+.statBox h3 {
+
+    margin-top: 10px;
+    font-size: 28px;
+
+}
+
+.league-card {
+
+    border: 2px solid #444;
+    border-radius: 12px;
+
+    padding: 15px;
+    margin: 10px;
+
+    display: inline-block;
+
+    min-width: 220px;
+
+    background: #1f1f1f;
+
+    color: white;
+
+    box-shadow: 0 0 10px rgba(0,0,0,.4);
+
+}
+.league-card button {
+
+    margin: 4px;
+    padding: 8px 12px;
+
+    border: none;
+    border-radius: 6px;
+
+    cursor: pointer;
+}

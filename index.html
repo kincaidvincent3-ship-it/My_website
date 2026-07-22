@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>League Engine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>⚽ League Engine ⚽</h1>
+
+    <h2>My Leagues</h2>
+
+    <div id="leagueCards"></div>
+
+    <h2>League Name</h2>
+
+    <input
+        type="text"
+        id="leagueName"
+        placeholder="Premier League"
+    >
+
+    <h3>Saved Leagues</h3>
+
+    <select id="savedLeagues"></select>
+
+    <button onclick="loadSelectedLeague()">
+        Load Selected League
+    </button>
+
+    <h2>Register Team</h2>
+
+    <input
+        type="text"
+        id="teamName"
+        placeholder="Team Name"
+    >
+
+    <button onclick="addTeam()">
+        Add Team
+    </button>
+
+    <button onclick="saveLeague()">
+        Save League
+    </button>
+
+    <button onclick="loadLeague()">
+        Load League
+    </button>
+
+    <button onclick="clearTeams()">
+        Clear Teams
+    </button>
+
+    <button onclick="generateFixtures()">
+        Generate Fixtures
+    </button>
+
+    <button onclick="exportLeague()">
+        Export League
+    </button>
+
+    <input
+        type="file"
+        id="importFile"
+    >
+
+    <button onclick="importLeague()">
+        Import League
+    </button>
+
+    <div id="dashboard">
+
+        <div class="statBox">
+            👥 Teams
+            <h3 id="totalTeamsStat">0</h3>
+        </div>
+
+        <div class="statBox">
+            ⚽ Matches
+            <h3 id="matchesStat">0</h3>
+        </div>
+
+        <div class="statBox">
+            🥅 Goals
+            <h3 id="goalsStat">0</h3>
+        </div>
+
+        <div class="statBox">
+            📅 Fixtures Left
+            <h3 id="fixturesStat">0</h3>
+        </div>
+
+    </div>
+
+    <h2>Registered Teams</h2>
+
+    <ul id="teamList"></ul>
+
+    <h3>Total Teams: <span id="teamCount">0</span></h3>
+
+    <h2>Fixtures</h2>
+
+    <ul id="fixtureList"></ul>
+
+<h2 id="championBanner">
+🏆 No Leader Yet
+</h2>
+
+<h2>League Table</h2>
+
+    <table id="leagueTable">
+        <tr>
+    <th>Pos</th>
+    <th>Team</th>
+    <th>P</th>
+    <th>W</th>
+    <th>D</th>
+    <th>L</th>
+    <th>GF</th>
+    <th>GA</th>
+    <th>GD</th>
+    <th>Pts</th>
+</tr>
+    </table>
+
+    <h2>Enter Result</h2>
+    <h2>Match History</h2>
+
+<ul id="matchHistory"></ul>
+    <input type="text" id="homeTeam" placeholder="Home Team">
+
+    <input type="number" id="homeGoals" placeholder="Goals">
+
+    <input type="text" id="awayTeam" placeholder="Away Team">
+
+    <input type="number" id="awayGoals" placeholder="Goals">
+
+    <button onclick="saveResult()">Save Result</button>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
