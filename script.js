@@ -1,37 +1,67 @@
 let teamCounter = 0;
 let matchHistory = [];
+
 function addTeam() {
 
-    let teamName = document.getElementById("teamName").value.trim();
+    let teamName =
+        document.getElementById("teamName")
+        .value.trim();
+
 
     if (teamName === "") {
         alert("Enter a team name");
         return;
     }
 
-    let teams = document.querySelectorAll("#teamList li");
+
+    let teams =
+        document.querySelectorAll("#teamList li");
+
 
     for (let team of teams) {
-        if (team.textContent.toLowerCase() === teamName.toLowerCase()) {
+
+        if (
+            team.textContent.toLowerCase()
+            === teamName.toLowerCase()
+        ) {
+
             alert("Team already exists");
             return;
+
         }
+
     }
 
-    let newTeam = document.createElement("li");
-    newTeam.textContent = teamName;
 
-    document.getElementById("teamList").appendChild(newTeam);
+    let newTeam =
+        document.createElement("li");
+
+
+    newTeam.textContent =
+        teamName;
+
+
+    document.getElementById("teamList")
+    .appendChild(newTeam);
+
 
     teamCounter++;
-    document.getElementById("teamCount").textContent = teamCounter;
+
+
+    document.getElementById("teamCount")
+    .textContent = teamCounter;
+
 
     updateLeagueTable(teamName);
 
-    document.getElementById("teamName").value = "";
-   updateDashboard();
-}
 
+    document.getElementById("teamName")
+    .value = "";
+
+
+    updateDashboard();
+
+}
 function clearTeams() {
 
     document.getElementById("teamList").innerHTML = "";
@@ -53,43 +83,43 @@ function generateFixtures() {
 
     let teams = document.querySelectorAll("#teamList li");
 
-    let fixtureList = document.getElementById("fixtureList");
+    let fixtureList =
+        document.getElementById("fixtureList");
 
     fixtureList.innerHTML = "";
+
 
     for (let i = 0; i < teams.length; i++) {
 
         for (let j = i + 1; j < teams.length; j++) {
 
-            let fixture = document.createElement("li");
+            let home =
+                teams[i].textContent;
 
-let home = teams[i].textContent;
-let away = teams[j].textContent;
-let alreadyPlayed = matchHistory.some(function(match) {
+            let away =
+                teams[j].textContent;
 
-    return (
-        (match.home === home &&
-         match.away === away)
 
-        ||
+            let fixture =
+                document.createElement("li");
 
-        (match.home === away &&
-         match.away === home)
-    );
 
-});
-if (alreadyPlayed) {
-    continue;
-updateDashboard();
-}
+            fixture.id =
+                "fixture_" + home + "_" + away;
 
-fixture.id = "fixture_" + home + "_" + away;
 
-fixture.textContent = home + " vs " + away;
+            fixture.textContent =
+                home + " vs " + away;
+
 
             fixtureList.appendChild(fixture);
+
         }
     }
+
+
+    updateDashboard();
+
 }
 
 function updateLeagueTable(teamName) {
@@ -114,201 +144,276 @@ function updateLeagueTable(teamName) {
 
 function saveResult() {
 
-    let homeTeam = document.getElementById("homeTeam").value.trim();
-    let awayTeam = document.getElementById("awayTeam").value.trim();
-    let fixtureExists =
-    document.getElementById("fixture_" + homeTeam + "_" + awayTeam) ||
-    document.getElementById("fixture_" + awayTeam + "_" + homeTeam);
+    let homeTeam =
+        document.getElementById("homeTeam").value.trim();
 
-if (!fixtureExists) {
-    alert("Fixture already played or does not exist");
-    return;
-}
-    let homeGoals = Number(document.getElementById("homeGoals").value);
-    let awayGoals = Number(document.getElementById("awayGoals").value);
+    let awayTeam =
+        document.getElementById("awayTeam").value.trim();
 
-    let homeRow = document.getElementById("team_" + homeTeam);
-    let awayRow = document.getElementById("team_" + awayTeam);
+
+    let homeGoals =
+        Number(document.getElementById("homeGoals").value);
+
+    let awayGoals =
+        Number(document.getElementById("awayGoals").value);
+
+
+
+    let homeRow =
+        document.getElementById("team_" + homeTeam);
+
+
+    let awayRow =
+        document.getElementById("team_" + awayTeam);
+
+
 
     if (!homeRow || !awayRow) {
+
         alert("One or both teams do not exist");
+
         return;
+
     }
 
+
+
+    // prevent duplicate match
+    let alreadyPlayed =
+        matchHistory.some(function(match){
+
+            return (
+                match.home === homeTeam &&
+                match.away === awayTeam
+            )
+            ||
+            (
+                match.home === awayTeam &&
+                match.away === homeTeam
+            );
+
+        });
+
+
+
+    if (alreadyPlayed) {
+
+        alert("This fixture was already played");
+
+        return;
+
+    }
+
+
+
+
     // Played
-    homeRow.cells[2].textContent = Number(homeRow.cells[2].textContent) + 1;
-    awayRow.cells[2].textContent = Number(awayRow.cells[2].textContent) + 1;
+    homeRow.cells[2].textContent =
+        Number(homeRow.cells[2].textContent) + 1;
 
 
-    // Goals For
-    homeRow.cells[6].textContent = Number(homeRow.cells[6].textContent) + homeGoals;
-    awayRow.cells[6].textContent = Number(awayRow.cells[6].textContent) + awayGoals;
+    awayRow.cells[2].textContent =
+        Number(awayRow.cells[2].textContent) + 1;
 
 
-    // Goals Against
-    homeRow.cells[7].textContent = Number(homeRow.cells[7].textContent) + awayGoals;
-    awayRow.cells[7].textContent = Number(awayRow.cells[7].textContent) + homeGoals;
+
+    // Goals
+    homeRow.cells[6].textContent =
+        Number(homeRow.cells[6].textContent)
+        + homeGoals;
 
 
-    // Result
+    awayRow.cells[6].textContent =
+        Number(awayRow.cells[6].textContent)
+        + awayGoals;
+
+
+
+    homeRow.cells[7].textContent =
+        Number(homeRow.cells[7].textContent)
+        + awayGoals;
+
+
+    awayRow.cells[7].textContent =
+        Number(awayRow.cells[7].textContent)
+        + homeGoals;
+
+
+
+
     if (homeGoals > awayGoals) {
 
-        homeRow.cells[3].textContent = Number(homeRow.cells[3].textContent) + 1;
-        homeRow.cells[9].textContent = Number(homeRow.cells[9].textContent) + 3;
+        homeRow.cells[3].textContent++;
 
-        awayRow.cells[5].textContent = Number(awayRow.cells[5].textContent) + 1;
+        homeRow.cells[9].textContent =
+        Number(homeRow.cells[9].textContent)+3;
 
-    } else if (homeGoals < awayGoals) {
 
-        awayRow.cells[3].textContent = Number(awayRow.cells[3].textContent) + 1;
-        awayRow.cells[9].textContent = Number(awayRow.cells[9].textContent) + 3;
+        awayRow.cells[5].textContent++;
 
-        homeRow.cells[5].textContent = Number(homeRow.cells[5].textContent) + 1;
+
+    } else if (awayGoals > homeGoals) {
+
+
+        awayRow.cells[3].textContent++;
+
+        awayRow.cells[9].textContent =
+        Number(awayRow.cells[9].textContent)+3;
+
+
+        homeRow.cells[5].textContent++;
+
 
     } else {
 
-        homeRow.cells[4].textContent = Number(homeRow.cells[4].textContent) + 1;
-        awayRow.cells[4].textContent = Number(awayRow.cells[4].textContent) + 1;
 
-        homeRow.cells[9].textContent = Number(homeRow.cells[9].textContent) + 1;
-        awayRow.cells[9].textContent = Number(awayRow.cells[9].textContent) + 1;
+        homeRow.cells[4].textContent++;
+
+        awayRow.cells[4].textContent++;
+
+
+        homeRow.cells[9].textContent++;
+
+        awayRow.cells[9].textContent++;
+
     }
 
 
-    // Goal Difference
+
     homeRow.cells[8].textContent =
-        Number(homeRow.cells[6].textContent) -
-        Number(homeRow.cells[7].textContent);
+    Number(homeRow.cells[6].textContent)
+    -
+    Number(homeRow.cells[7].textContent);
+
+
 
     awayRow.cells[8].textContent =
-        Number(awayRow.cells[6].textContent) -
-        Number(awayRow.cells[7].textContent);
+    Number(awayRow.cells[6].textContent)
+    -
+    Number(awayRow.cells[7].textContent);
 
 
-   sortLeagueTable();
-updateChampionBanner();
-updateTableColors();
 
-matchHistory.push({
-    home: homeTeam,
-    homeGoals: homeGoals,
-    away: awayTeam,
-    awayGoals: awayGoals
-});
 
-displayHistory();
+    matchHistory.push({
 
-let leagueName =
-    document.getElementById("leagueName").value.trim();
+        home: homeTeam,
 
-localStorage.setItem(
-    leagueName + "_history",
-    JSON.stringify(matchHistory)
-);
+        homeGoals: homeGoals,
 
-saveLeague();
-refreshLeagueList();
-let fixture1 =
-    document.getElementById(
-        "fixture_" + homeTeam + "_" + awayTeam
-    );
+        away: awayTeam,
 
-let fixture2 =
-    document.getElementById(
-        "fixture_" + awayTeam + "_" + homeTeam
-    );
-console.log("fixture_" + homeTeam + "_" + awayTeam);
-console.log(document.getElementById("fixture_" + homeTeam + "_" + awayTeam));
-if (fixture1) {
-    fixture1.remove();
-}
+        awayGoals: awayGoals
 
-if (fixture2) {
-    fixture2.remove();
-}
-updateDashboard();
-
-alert("Match recorded and saved!");
-}
-function sortLeagueTable() {
-
-    let table = document.getElementById("leagueTable");
-
-    let rows = Array.from(table.rows).slice(1);
-
-    rows.sort(function(a, b) {
-
-        let pointsA = Number(a.cells[9].textContent);
-        let pointsB = Number(b.cells[9].textContent);
-
-        if (pointsB !== pointsA) {
-            return pointsB - pointsA;
-        }
-
-        let gdA = Number(a.cells[8].textContent);
-        let gdB = Number(b.cells[8].textContent);
-
-        if (gdB !== gdA) {
-            return gdB - gdA;
-        }
-
-        let gfA = Number(a.cells[6].textContent);
-        let gfB = Number(b.cells[6].textContent);
-
-        return gfB - gfA;
     });
 
 
-    for (let row of rows) {
-        table.appendChild(row);
-    }
+
+    let leagueName =
+        document.getElementById("leagueName")
+        .value.trim();
 
 
-    for (let i = 0; i < rows.length; i++) {
-        rows[i].cells[0].textContent = i + 1;
-    }
+
+    localStorage.setItem(
+
+        leagueName + "_history",
+
+        JSON.stringify(matchHistory)
+
+    );
+
+
+
+    displayHistory();
+
+    sortLeagueTable();
+
+    updateChampionBanner();
+
+    updateTableColors();
+
+    saveLeague();
+
+    refreshLeagueList();
+
+
+    alert("Match recorded and saved!");
+
 }
 function saveLeague() {
 
     console.log("SAVE CLICKED");
 
-    let table = document.getElementById("leagueTable");
 
-    let rows = Array.from(table.rows).slice(1);
+    let table =
+        document.getElementById("leagueTable");
+
+
+    let rows =
+        Array.from(table.rows).slice(1);
+
 
     let data = [];
+
 
     rows.forEach(function(row) {
 
         let teamData = [];
 
+
         for (let cell of row.cells) {
+
             teamData.push(cell.textContent);
+
         }
+
 
         data.push(teamData);
 
     });
 
-   let leagueName =
-    document.getElementById("leagueName").value.trim();
 
-if (leagueName === "") {
-    alert("Enter league name");
-    return;
-}
 
-localStorage.setItem(
-    leagueName,
-    JSON.stringify(data)
-);
+    let leagueName =
+        document.getElementById("leagueName")
+        .value
+        .trim();
 
-    console.log(localStorage.getItem("leagueData"));
+
+
+    if (leagueName === "") {
+
+        alert("Enter league name");
+
+        return;
+
+    }
+
+
+
+    localStorage.setItem(
+        leagueName,
+        JSON.stringify(data)
+    );
+
+
+
+    // Save match history separately
+
+    localStorage.setItem(
+        leagueName + "_history",
+        JSON.stringify(matchHistory)
+    );
+
+
 
     alert("League saved 💾");
-refreshLeagueList();
-}
 
+
+    refreshLeagueList();
+
+}
 function loadLeague() {
 
     let leagueName =
@@ -741,17 +846,11 @@ function loadLeagueList() {
 }
 
 window.onload = function () {
+
     refreshLeagueList();
 
-    let savedHistory =
-        localStorage.getItem("matchHistory");
-
-    if (savedHistory) {
-        matchHistory = JSON.parse(savedHistory);
-        displayHistory();
-    }
-
     updateDashboard();
+
 };
 
 function deleteLeague(name) {
